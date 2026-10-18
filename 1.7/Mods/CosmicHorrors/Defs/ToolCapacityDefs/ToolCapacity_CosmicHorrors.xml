@@ -1,0 +1,16 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+	<ToolCapacityDef>
+		<defName>GR_MaddeningHairballBite</defName>
+		<label>suffocating bite</label>
+	</ToolCapacityDef>
+	<ToolCapacityDef>
+		<defName>GR_Psionic</defName>
+		<label>psionic</label>
+	</ToolCapacityDef>
+	<ToolCapacityDef>
+		<defName>GR_RegenerativePierce</defName>
+		<label>regenerative pierce</label>
+	</ToolCapacityDef>
+</Defs>

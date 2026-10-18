@@ -1,0 +1,47 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+	<DamageDef>
+		<defName>GR_PsionicExplosion</defName>
+		<label>psionic explosion</label>
+		<externalViolence>false</externalViolence>
+		<makesBlood>false</makesBlood>
+		<harmsHealth>false</harmsHealth>
+		<hediff>GR_Psionic</hediff>
+		<impactSoundType>Electric</impactSoundType>
+		<armorCategory>Heat</armorCategory>
+		<deathMessage>{0} has died from psychic shock.</deathMessage>
+	</DamageDef>
+	<DamageDef>
+		<defName>GR_Psionic</defName>
+		<label>psionic damage</label>
+		<workerClass>DamageWorker_AddInjury</workerClass>
+		<externalViolence>true</externalViolence>
+		<deathMessage>{0} has died from psychic shock.</deathMessage>
+		<hediff>GR_Psionic</hediff>
+		<impactSoundType>Electric</impactSoundType>
+		<armorCategory>Heat</armorCategory>
+	</DamageDef>
+	<DamageDef ParentName="Bite">
+		<defName>GR_MaddeningHairballBite</defName>
+		<label>suffocating attack</label>
+		<additionalHediffs>
+			<li>
+				<hediff>GR_HairballDamage</hediff>
+				<severityPerDamageDealt>0.075</severityPerDamageDealt>
+				<victimSeverityScaling>ToxicResistance</victimSeverityScaling>
+			</li>
+		</additionalHediffs>
+	</DamageDef>
+	<DamageDef>
+		<defName>GR_RegenerativePierce</defName>
+		<label>vampiric stab</label>
+		<workerClass>GeneticRim.DamageWorker_Vampiric</workerClass>
+		<externalViolence>true</externalViolence>
+		<deathMessage>{0} has been gored to death.</deathMessage>
+		<hediff>Stab</hediff>
+		<hediffSolid>Crack</hediffSolid>
+		<harmAllLayersUntilOutside>true</harmAllLayersUntilOutside>
+		<impactSoundType>Slice</impactSoundType>
+		<armorCategory>Sharp</armorCategory>
+	</DamageDef>
+</Defs>

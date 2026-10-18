@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+	<ThingDef ParentName="OrganicProductBase">
+		<defName>GR_ROM_RawCHFood_FormlessMeat</defName>
+		<label>formless spawn meat</label>
+		<description>Raw meat from a formless spawn of Tsathoggua. Or... or at least a boomalope abomination that *looked* similar. Hard to know with these things.</description>
+		<graphicData>
+			<texPath>Things/Item/GR_RawCHFood_FormlessMeat</texPath>
+			<graphicClass>Graphic_StackCount</graphicClass>
+		</graphicData>
+		<tradeability>Sellable</tradeability>
+		<statBases>
+			<MarketValue>1.5</MarketValue>
+			<MaxHitPoints>60</MaxHitPoints>
+			<Beauty>-6</Beauty>
+			<DeteriorationRate>6</DeteriorationRate>
+			<Mass>0.03</Mass>
+			<Flammability>0.5</Flammability>
+			<Nutrition>0.05</Nutrition>
+			<FoodPoisonChanceFixedHuman>0.02</FoodPoisonChanceFixedHuman>
+		</statBases>
+		 <socialPropernessMatters>true</socialPropernessMatters>
+		<thingCategories>
+			<li>MeatRaw</li>
+		</thingCategories>
+		<ingredient>
+			<mergeCompatibilityTags>
+				<li>TwistedMeat</li>
+			</mergeCompatibilityTags>
+		</ingredient>
+		<ingestible>
+			<foodType>Meat</foodType>
+			<preferability>RawBad</preferability>
+			<ingestEffect>EatMeat</ingestEffect>
+			<ingestSound>RawMeat_Eat</ingestSound>
+			<specialThoughtDirect>AteTwistedMeat</specialThoughtDirect>
+			<specialThoughtAsIngredient>AteTwistedMeat</specialThoughtAsIngredient>
+		</ingestible>
+		<comps>
+			<li Class="CompProperties_Forbiddable"/>
+			<li Class="CompProperties_Rottable">
+				<daysToRotStart>2</daysToRotStart>
+				<rotDestroys>true</rotDestroys>
+			</li>
+		</comps>
+	</ThingDef>
+</Defs>

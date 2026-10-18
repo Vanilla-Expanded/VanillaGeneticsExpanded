@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+	
+	<AbilityDef ParentName="GR_TargetAbilities">
+		<defName>GR_InsanityCloud</defName>
+		<label>invoke insanity</label>
+		<groupDef>GR_TwiceDayAbilitiesGroup</groupDef>
+		<description>Invokes the insanity of That Which Man Is Not Meant to Know</description>
+		<iconPath>UI/commands/GR_InsanityCloud</iconPath>
+		
+		<verbProperties>
+			<range>10</range>
+		</verbProperties>
+		<comps>
+			<li Class="GeneticRim.CompProperties_CreateThingDefAround">
+				<radius>3</radius>
+				<thingCreated>GR_Insanity_Cloud</thingCreated>
+				<thingCreatedChance>0.85</thingCreatedChance>
+			</li>
+		</comps>
+	</AbilityDef>
+	<AbilityDef>
+		<defName>GR_HellsphereBlast</defName>
+		<label>hellsphere blast</label>
+		<description>Unleash a concentrated beam of destructive energy from the eyes, identical to the blast fired by a hellsphere cannon. After a short duration, the microscoping skipgates in the eyes release a searing pulse of power capable of melting concrete and incinerating anything within the blast zone.</description>
+		<iconPath>UI/Abilities/GR_Hellsphere</iconPath>
+		<cooldownTicksRange>30000</cooldownTicksRange>
+		<aiCanUse>true</aiCanUse>
+		<verbProperties>
+			<verbClass>Verb_CastAbility</verbClass>
+			<range>18.9</range>
+			<warmupTime>1.5</warmupTime>
+			<soundCast>Shot_HellsphereCannonGun</soundCast>
+			<soundCastTail>GunTail_Heavy</soundCastTail>
+			<muzzleFlashScale>9</muzzleFlashScale>
+			<ai_AvoidFriendlyFireRadius>6</ai_AvoidFriendlyFireRadius>
+			<ai_RangedAlawaysShootGroundBelowTarget>true</ai_RangedAlawaysShootGroundBelowTarget>
+			<ai_ProjectileLaunchingIgnoresMeleeThreats>true</ai_ProjectileLaunchingIgnoresMeleeThreats>
+			<ai_IsBuildingDestroyer>true</ai_IsBuildingDestroyer>
+			<ai_TargetHasRangedAttackScoreOffset>50</ai_TargetHasRangedAttackScoreOffset>
+			<targetParams>
+				<canTargetLocations>true</canTargetLocations>
+			</targetParams>
+			<aimingLineMote>Mote_HellsphereCannon_Aim</aimingLineMote>
+			<aimingChargeMote>Mote_HellsphereCannon_Charge</aimingChargeMote>
+			<aimingChargeMoteOffset>1.07</aimingChargeMoteOffset>
+			<aimingLineMoteFixedLength>15.9</aimingLineMoteFixedLength>
+			<aimingTargetMote>Mote_HellsphereCannon_Target</aimingTargetMote>
+			<burstShotCount>1</burstShotCount>
+			<beamTargetsGround>true</beamTargetsGround>
+			<soundAiming>HellsphereCannon_Aiming</soundAiming>
+		</verbProperties>
+		<comps>
+			<li Class="CompProperties_AbilityLaunchProjectile">
+				<projectileDef>GR_Bullet_HellsphereCannonGun</projectileDef>
+			</li>
+		</comps>
+	</AbilityDef>
+	<ThingDef ParentName="BaseBullet">
+		<defName>GR_Bullet_HellsphereCannonGun</defName>
+		<label>hellsphere cannon shot</label>
+		<thingClass>Projectile_HellsphereCannon</thingClass>
+		<graphicData>
+			<texPath>Things/Projectile/HellsphereCannon</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+			<shaderType>MoteGlow</shaderType>
+			<drawSize>(1.5, 3)</drawSize>
+		</graphicData>
+		<projectile>
+			<damageDef>Vaporize</damageDef>
+			<speed>90</speed>
+			<explosionRadius>2.9</explosionRadius>
+			<screenShakeFactor>1.5</screenShakeFactor>
+			<filth>Filth_BlastMark</filth>
+			<filthCount>1</filthCount>
+			<explosionSpawnsSingleFilth>true</explosionSpawnsSingleFilth>
+		</projectile>
+	</ThingDef>
+	<AbilityDef ParentName="GR_NoTargetAbilities">
+		<defName>GR_DetonatePsionic</defName>
+		<label>detonate psionic</label>
+		<description>Remotely detonate the psionic chemfuel reservoirs of this creature. The animal will be affected and damaged by the resulting explosion.</description>
+		<iconPath>UI/Commands/Detonate</iconPath>
+		<warmupStartSound>GR_Wick</warmupStartSound>
+		<verbProperties>
+			<range>1.9</range>
+		</verbProperties>
+		<comps>
+			<li Class="GeneticRim.CompProperties_Detonate">
+				<radius>2.9</radius>
+				<damageType>GR_PsionicExplosion</damageType>
+				<thingCreated>Filth_Fuel</thingCreated>
+				<thingCreatedChance>0.25</thingCreatedChance>
+				<damageUser>true</damageUser>
+			</li>
+		</comps>
+	</AbilityDef>
+</Defs>

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Defs>
+	<GeneticRim.ExtractableAnimalsList>
+		<defName>GR_CosmicHorrors</defName>
+		<tier>eldritch</tier>
+		<itemProduced>GR_EldritchGenetic</itemProduced>
+		<extractableAnimals>
+			<li>Nociosphere</li>
+			<li>Metalhorror</li>
+			<li>Revenant</li>
+			<li>Sightstealer</li>
+			<li>Noctol</li>
+			<li>FleshmassNucleus</li>
+			<li>Gorehulk</li>
+			<li>Devourer</li>
+			<li>Chimera</li>
+			<li>Bulbfreak</li>
+			<li>Toughspike</li>
+			<li>Trispike</li>
+			<li>Fingerspike</li>
+			<li>Dreadmeld</li>
+		</extractableAnimals>
+	</GeneticRim.ExtractableAnimalsList>
+</Defs>
